@@ -1,16 +1,20 @@
 package com.ultimate.tvmediaplayer
 
 object MotionInterpolationEngine {
-    enum class Mode { OFF, LOW, MEDIUM, HIGH, AUTO }
+    enum class TargetFps(val fps: Int) {
+        ORIGINAL(0),
+        FPS_30(30),
+        FPS_40(40),
+        FPS_50(50),
+        FPS_60(60),
+        FPS_90(90),
+        FPS_120(120),
+        AUTO(120)
+    }
 
-    fun calculateInterpolatedFrames(currentFps: Int, targetRefreshRate: Int, mode: Mode): Int {
-        if (mode == Mode.OFF) return currentFps
-        return when (mode) {
-            Mode.LOW -> if (currentFps == 24) 48 else currentFps
-            Mode.MEDIUM -> 60
-            Mode.HIGH -> if (targetRefreshRate >= 120) 120 else 60
-            Mode.AUTO -> if (targetRefreshRate >= 120) 120 else 60
-            else -> currentFps
-        }
+    fun calculateInterpolatedFrames(currentFps: Int, displayRefreshRate: Int, target: TargetFps): Int {
+        if (target == TargetFps.ORIGINAL) return currentFps
+        if (target == TargetFps.AUTO) return minOf(displayRefreshRate, 120)
+        return minOf(target.fps, displayRefreshRate)
     }
 }

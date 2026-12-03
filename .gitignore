@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+publish_release.py
+build_apk.py

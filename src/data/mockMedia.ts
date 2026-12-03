@@ -128,7 +128,7 @@ export const DEFAULT_SETTINGS: PlayerSettings = {
   hardwareDecoding: true,
   softwareDecodingFallback: true,
   autoDecoder: true,
-  motionInterpolation: 'MEDIUM',
+  motionInterpolation: '60',
   frameRateMatching: true,
   aspectRatio: 'Fit',
   hdrPreferences: 'Auto',

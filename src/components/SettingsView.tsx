@@ -105,8 +105,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
                 <h3 className="font-bold text-sm text-white mb-2">Motion Interpolation Mode</h3>
                 <p className="text-xs text-slate-400 mb-3">Improve motion smoothness for 24/30 FPS video on 60/120 Hz displays.</p>
-                <div className="grid grid-cols-5 gap-2">
-                  {(['OFF', 'LOW', 'MEDIUM', 'HIGH', 'AUTO'] as const).map((mode) => (
+                <div className="grid grid-cols-4 gap-2">
+                  {(['OFF', '30', '40', '50', '60', '90', '120', 'AUTO'] as const).map((mode) => (
                     <button
                       key={mode}
                       onClick={() => onUpdateSettings({ motionInterpolation: mode })}
@@ -116,7 +116,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
                       }`}
                     >
-                      {mode}
+                      {mode === 'OFF' ? 'OFF' : mode === 'AUTO' ? 'AUTO' : `${mode} FPS`}
                     </button>
                   ))}
                 </div>

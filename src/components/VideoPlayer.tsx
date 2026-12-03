@@ -117,7 +117,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       {settings.motionInterpolation !== 'OFF' && (
         <div className="absolute top-4 left-4 pointer-events-none bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-xl border border-cyan-500/30 flex items-center gap-2 text-cyan-300 text-xs shadow-lg">
           <Sparkles className="w-4 h-4 text-cyan-400 animate-spin" />
-          <span>Motion Smoothing ({settings.motionInterpolation}): Active @ {media.fps * (settings.motionInterpolation === 'HIGH' ? 2 : 1.5)} FPS (Media3 Optical Flow)</span>
+          <span>Motion Smoothing ({settings.motionInterpolation}): Active @ {media.fps * (settings.motionInterpolation === '120' ? 2 : 1.5)} FPS (Media3 Optical Flow)</span>
         </div>
       )}
 
@@ -260,20 +260,20 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             <p className="text-xs text-slate-400 mb-4">
               Mi Box S Optical Flow & Frame Blending motion smoothing system for 24/30 to 60/120 FPS output.
             </p>
-            <div className="space-y-2">
-              {(['OFF', 'LOW', 'MEDIUM', 'HIGH', 'AUTO'] as const).map((mode) => (
+            <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
+              {(['OFF', '30', '40', '50', '60', '90', '120', 'AUTO'] as const).map((mode) => (
                 <button
                   key={mode}
                   onClick={() => {
                     onUpdateSettings({ motionInterpolation: mode });
                   }}
-                  className={`w-full p-3 rounded-2xl flex items-center justify-between text-sm font-bold transition-all border ${
+                  className={`w-full p-2.5 rounded-2xl flex items-center justify-between text-xs font-bold transition-all border ${
                     settings.motionInterpolation === mode
                       ? 'bg-purple-600 border-white text-white shadow-lg shadow-purple-600/30'
                       : 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800'
                   }`}
                 >
-                  <span>{mode} {mode === 'OFF' ? '(Original FPS)' : mode === 'AUTO' ? '(Smart Adaptive)' : '(Interpolated Smooth)'}</span>
+                  <span>{mode === 'OFF' ? 'OFF (Original FPS)' : mode === 'AUTO' ? 'AUTO (Smart Adaptive)' : `${mode} FPS Optical Flow Smoothing`}</span>
                   {settings.motionInterpolation === mode && <Check className="w-4 h-4" />}
                 </button>
               ))}

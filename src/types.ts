@@ -21,7 +21,7 @@ export interface PlayerSettings {
   hardwareDecoding: boolean;
   softwareDecodingFallback: boolean;
   autoDecoder: boolean;
-  motionInterpolation: 'OFF' | 'LOW' | 'MEDIUM' | 'HIGH' | 'AUTO';
+  motionInterpolation: 'OFF' | '30' | '40' | '50' | '60' | '90' | '120' | 'AUTO';
   frameRateMatching: boolean;
   aspectRatio: 'Fit' | 'Fill' | 'Original' | 'Stretch';
   hdrPreferences: 'Auto' | 'Force HDR' | 'SDR Tone Map';
