@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.UltimateTVMediaPlayer" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#0284c7</item>
+        <item name="colorPrimaryDark">#0369a1</item>
+        <item name="colorAccent">#22d3ee</item>
+        <item name="android:windowBackground">#090d16</item>
+    </style>
+</resources>

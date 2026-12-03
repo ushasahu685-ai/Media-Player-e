@@ -1,0 +1,6 @@
+{
+  "name": "Ultimate Android TV Media Player Studio",
+  "description": "Production-ready Android TV media player designed for Xiaomi Mi Box and Android TV with 10-foot D-pad UI, motion interpolation, 4K/HDR, and complete Android Studio project exporter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

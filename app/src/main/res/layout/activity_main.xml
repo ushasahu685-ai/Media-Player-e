@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#090d16"
+    android:orientation="vertical"
+    android:padding="48dp"
+    android:gravity="center">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ULTIMATE ANDROID TV MEDIA PLAYER"
+        android:textColor="#22d3ee"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Optimized for Xiaomi Mi Box S &amp; Android TV with Media3 ExoPlayer &amp; Motion Smoothing"
+        android:textColor="#94a3b8"
+        android:textSize="16sp"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/btnPlaySample"
+        android:layout_width="280dp"
+        android:layout_height="60dp"
+        android:backgroundTint="#0284c7"
+        android:text="Play Sample Video (4K HDR)"
+        android:textColor="#ffffff"
+        android:textStyle="bold" />
+
+</LinearLayout>
